@@ -1,21 +1,21 @@
 # 构建与验证记录（2026-12-21）
 
-本页记录 Z-Chart 发布前在构建机 AIBASE3（Windows，PowerShell）上对仓库快照做的全量导出、编译、运行与截图验证。
+本页记录 Z-Chart 发布前在构建机 TestHost-3（Windows，PowerShell）上对仓库快照做的全量导出、编译、运行与截图验证。
 所有数字来自当次命令输出与日志；二进制与日志未入库，只在本页留档。
 
 ## 1. 源码导出（SourceCodeBuilderTool）
 
-- 工具：`SourceCodeBuilderTool.exe`（2026-12-20 版，位于 `X:\zAI_Key\SourceCodeBuilderTool\Win64\Release\`）。
-- 配置：`source-data/codebuilder/Z-Chart.code_cfg`，10 条规则；覆盖层 `Z-Chart_ReplaceCode` 放入洁净修补版 `Z.AES.pas` 与 `Z.Int128.pas`（Index 6，优先于 `X:\` 根同名文件）。
-- 命令：`SourceCodeBuilderTool.exe --check-config`、`--dry-run`、正式运行（输出到空目录 `C:\Temp\zchart_stage`，连续两次运行验证幂等）。
+- 工具：`SourceCodeBuilderTool.exe`（2026-12-20 版，位于 `<core-lib>\zAI_Key\SourceCodeBuilderTool\Win64\Release\`）。
+- 配置：`source-data/codebuilder/Z-Chart.code_cfg`，10 条规则；覆盖层 `Z-Chart_ReplaceCode` 放入洁净修补版 `Z.AES.pas` 与 `Z.Int128.pas`（Index 6，优先于 `<core-lib>` 根同名文件）。
+- 命令：`SourceCodeBuilderTool.exe --check-config`、`--dry-run`、正式运行（输出到空目录 `<temp>\zchart_stage`，连续两次运行验证幂等）。
 - 结果：`files selected 523 / unchanged 523 / verified 336 / directives ok 284 bad 0 / RESULT SUCCESS`。
 - 产物：`src/` 360 个文件（286 `.pas` + 67 `.inc` + 2 `.rc` + 2 `.RES` + 2 `.zFont` + 1 `.lpk`，65,482,330 字节，`.pas`+`.inc` 共 214,001 行）；`dep/` 163 个文件（66 `.pas` + 93 `.inc` + 2 `.asm` + 2 `.obj`，8,255,790 字节，242,892 行）；根目录同时生成 `.scb_manifest`。
-- 依赖闭包核查：`X:\Render` 引用到 `X:\` 根与 Render 之外的单元只有 10 个（`Z.Learn.*` 5 个、`Z.Industry.Common`、`Z.Industry.SPC`、`Z.MediaCenter`、`Z.ZDB.HashField_LIB`、`Z.ZDB2.Thread.Queue`，外加 `Z.Learn.*.inc`），已全部纳入 `dep/`；无 H.264/H.265/FFmpeg/MP3/MiniAudio/BASS 依赖。
+- 依赖闭包核查：`<core-lib>\Render` 引用到 `<core-lib>` 根与 Render 之外的单元只有 10 个（`Z.Learn.*` 5 个、`Z.Industry.Common`、`Z.Industry.SPC`、`Z.MediaCenter`、`Z.ZDB.HashField_LIB`、`Z.ZDB2.Thread.Queue`，外加 `Z.Learn.*.inc`），已全部纳入 `dep/`；无 H.264/H.265/FFmpeg/MP3/MiniAudio/BASS 依赖。
 
 ## 2. 演示工程整理（pmmake 1.1）
 
-- Delphi 演示来自 `S:\Chart_Demo`（去掉 `Binary/`），共 17 个工程 + `Common/`（`ChartDemo.Common.pas`、`ChartDemo.Host.pas`）。
-- Lazarus 演示来自 `Q:\Chart_Demo`（去掉 `binary/`），共 18 个工程 + `Common/`（`ChartDemo.Base.pas`、`ChartDemo.Host.pas`）；比 Delphi 多出 `_297_Chart_CameraLab`。
+- Delphi 演示来自 `<demos>\Chart_Demo`（去掉 `Binary/`），共 17 个工程 + `Common/`（`ChartDemo.Common.pas`、`ChartDemo.Host.pas`）。
+- Lazarus 演示来自 `<demos>\Chart_Demo`（去掉 `binary/`），共 18 个工程 + `Common/`（`ChartDemo.Base.pas`、`ChartDemo.Host.pas`）；比 Delphi 多出 `_297_Chart_CameraLab`。
 - 统一脚本 `demos/pmmake.pms`：`defaults` 为 `optimize=2 debuginfo=on modes=Debug,Release defaultmode=Release platforms=win64 scan=off`；`discover 'delphi'` 生成/修复 17 个 `.dproj`（kind auto，unitpath `delphi\Common`、`..\src`、`..\dep`，输出 `delphi\Binary`，中间目录 `..\Temp\dcu\${project}`）；`discover 'lazarus'` 生成/修复 18 个 `.lpi`（kind lcl，requires `LazOpenGLContext`，输出 `lazarus\Binary`）。
 - 生成检查：`pmmake` 统计 `projects=35 / dproj=17 / lpi=18 / warnings=0`；工程文件中没有绝对路径（Delphi `DCC_UnitSearchPath` 为 `..\..;..\Common;..\..\..\src;..\..\..\dep;$(DCC_UnitSearchPath)`）。
 
@@ -37,9 +37,9 @@
 ## 5. 截图处理
 
 - 源 PNG 共 62 张（8,593,993 字节）：Delphi 自动运行 16 张 + Delphi 296 分页 14 张 + Lazarus 自动运行 18 张 + Lazarus 296 分页 14 张。
-- 用 `png2jpg`（`X:\Z-KB\_tools\png2jpg`）按质量 50 转成 JPG，存入 `demos/screenshots/`：62 张，4,185,608 字节（约为 PNG 的 48.7%）。
+- 用 `png2jpg`（`<docs-kb>\_tools\png2jpg`）按质量 50 转成 JPG，存入 `demos/screenshots/`：62 张，4,185,608 字节（约为 PNG 的 48.7%）。
 - 尺寸核对：逐张解析 PNG IHDR 与 JPEG SOF，62/62 均为 1440×900。
-- 截图全部来自本次新编译的 35 个可执行文件，没有使用 S/Q 盘旧输出目录里的旧图。
+- 截图全部来自本次新编译的 35 个可执行文件，没有使用 S/图形 Demo 目录旧输出目录里的旧图。
 
 ## 6. 复现步骤
 

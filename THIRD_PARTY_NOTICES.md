@@ -105,7 +105,7 @@
 
 - **来源**: 取自 Z-H265 仓库 `dep/` 的独立洁净实现（文件头写明 “Independent clean-room Pascal
   implementation written for Z-H265 … No third-party AES / Int128 code is used”），随本仓库按
-  GPL-3.0-or-later 分发。母体 `X:\` 根目录的同名旧版（文件头称基于 EldoS / Alexander Ionov 与
+  GPL-3.0-or-later 分发。母体 `<core-lib>` 根目录的同名旧版（文件头称基于 EldoS / Alexander Ionov 与
   eStreamSoftware/delphi-int128，未附许可）**没有**进入本仓库。
 - **本仓库的 Delphi 37 兼容性修补**（保持 API 与语义不变）：
   - `Z.Int128.pas`：把实现体内的 `<<` / `>>` 运算符调用改为显式 `ShlU` / `ShrU` 辅助函数；
@@ -127,7 +127,7 @@
    - 文件：`src/MemoryRaster_DefaultFont.RES`、`src/MemoryRaster_LargeFont.RES`、
      `src/MemoryRasterFont.zFont`、`src/MemoryRasterLargeFont.zFont`、`src/Z.MemoryRaster.Font.inc`
      与 `src/Z.MemoryRaster.Font.Data.inc`。
-   - 现状：由母体 `X:\zAI\FontBuild` 生成/整理，仓库内未记录原始字体名称与许可。
+   - 现状：由母体 `<core-lib>\zAI\FontBuild` 生成/整理，仓库内未记录原始字体名称与许可。
      商业发布前应补充原字体许可证明，或改用许可明确的开源字体重新生成替换。
 2. **Serpent / MARS / Twofish 等候选密码算法的参考实现提示**
    - `dep/Z.Cipher.imp_TSerpent.inc` 注释写明 S-box/数据路径取自 Anderson、Biham、Knudsen 的

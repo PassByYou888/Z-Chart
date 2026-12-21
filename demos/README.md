@@ -5,8 +5,8 @@
 ## 目录结构
 
 - `demos/pmmake.pms` — pmmake 1.1 工程脚本：统一 Release/Debug 模式、Win64 平台，自动发现并生成/修复 35 个工程文件（17 个 `.dproj` + 18 个 `.lpi`），unit 搜索路径指向 `demos/*/Common`、`..\src`、`..\dep`。
-- `demos/delphi/` — 来自 `S:\Chart_Demo` 的 17 个 Delphi FMX/VCL 工程，`Common/` 下是 `ChartDemo.Common.pas` 与 `ChartDemo.Host.pas`。编号 280–296。
-- `demos/lazarus/` — 来自 `Q:\Chart_Demo` 的 18 个 Lazarus LCL 工程，`Common/` 下是 `ChartDemo.Base.pas` 与 `ChartDemo.Host.pas`，requires `LazOpenGLContext`。编号 280–297（比 Delphi 多出 297 CameraLab）。
+- `demos/delphi/` — 来自 `<demos>\Chart_Demo` 的 17 个 Delphi FMX/VCL 工程，`Common/` 下是 `ChartDemo.Common.pas` 与 `ChartDemo.Host.pas`。编号 280–296。
+- `demos/lazarus/` — 来自 `<demos>\Chart_Demo` 的 18 个 Lazarus LCL 工程，`Common/` 下是 `ChartDemo.Base.pas` 与 `ChartDemo.Host.pas`，requires `LazOpenGLContext`。编号 280–297（比 Delphi 多出 297 CameraLab）。
 - `demos/screenshots/` — 62 张实拍 JPG（1440×900，见 `docs/screenshots.md`）。截图来自本次新编译的 35 个可执行文件，原始 PNG 已压缩，不单独入库。
 - 不提交 `Binary/`、`Temp/` 等构建产物；`demos/*/_296_ScriptChart_Overview/data/` 保存 296 运行所需的数据文件副本。
 
@@ -20,7 +20,7 @@ pmmake --build-tree=demos\delphi  --jobs=6 --mode=Release --rebuild
 ```
 
 - 产物输出到 `demos/lazarus/Binary/`（18 个 exe）与 `demos/delphi/Binary/`（17 个 exe），中间文件进 `Temp/`。
-- 2026-12-21 在 AIBASE3 实测：Lazarus 4.8 / FPC 3.2.2 Win64 18/18 通过（100.8 秒）；Delphi 37 Win64 17/17 通过（58.8 秒）。
+- 2026-12-21 在 TestHost-3 实测：Lazarus 4.8 / FPC 3.2.2 Win64 18/18 通过（100.8 秒）；Delphi 37 Win64 17/17 通过（58.8 秒）。
 - 也可以直接用 Lazarus IDE 打开任意 `.lpi`，或在 Delphi 中打开任意 `.dproj` 编译；工程内的搜索路径均为相对路径。
 
 ## 运行与截图参数

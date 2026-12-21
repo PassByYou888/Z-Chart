@@ -44,10 +44,10 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 
 本仓库由母体工作盘导出后整理为独立发行树，所有源文件保留原名，整理过程可复核：
 
-- 源码导出：用 SourceCodeBuilderTool 按 10 条规则从 `X:\Render` 根与子接口目录、`X:\` 根、`X:\ObjectData`（5 文件）、`X:\Learn`（7 单元 + 片段）导出，最终 `files selected 523 / unchanged 523 / directives ok 284 bad 0 / RESULT SUCCESS`。
-- 合规整改：母体 `X:\` 根的同名 `Z.AES.pas`、`Z.Int128.pas` 文件头声明源自第三方且未附许可，本次弃用；改用 Z-H265 的洁净实现，并为 Delphi 37 做了运算符、类型转换、`inline`、`POINTERMATH` 与 `TAESBuffer` 参数等兼容性修补（详见 `THIRD_PARTY_NOTICES.md` §1.4），修补后两套编译器全量通过。
-- 依赖闭包：Render 引用到 `X:\` 根与 Render 之外的单元仅 10 个，已全部加入 `dep/`；确认不含 H.264/H.265/FFmpeg/音频编解码/MiniAudio/BASS。
-- 演示整理：`S:\Chart_Demo` 17 台 Delphi、`Q:\Chart_Demo` 18 台 Lazarus 去掉旧 `Binary/` 后合并；用 `demos/pmmake.pms` 统一生成/修复 35 个工程文件（0 警告，无绝对路径）；Delphi 侧 18 份 README 中 298 行表格全部改成平铺列表。
+- 源码导出：用 SourceCodeBuilderTool 按 10 条规则从 `<core-lib>\Render` 根与子接口目录、`<core-lib>` 根、`<core-lib>\ObjectData`（5 文件）、`<core-lib>\Learn`（7 单元 + 片段）导出，最终 `files selected 523 / unchanged 523 / directives ok 284 bad 0 / RESULT SUCCESS`。
+- 合规整改：母体 `<core-lib>` 根的同名 `Z.AES.pas`、`Z.Int128.pas` 文件头声明源自第三方且未附许可，本次弃用；改用 Z-H265 的洁净实现，并为 Delphi 37 做了运算符、类型转换、`inline`、`POINTERMATH` 与 `TAESBuffer` 参数等兼容性修补（详见 `THIRD_PARTY_NOTICES.md` §1.4），修补后两套编译器全量通过。
+- 依赖闭包：Render 引用到 `<core-lib>` 根与 Render 之外的单元仅 10 个，已全部加入 `dep/`；确认不含 H.264/H.265/FFmpeg/音频编解码/MiniAudio/BASS。
+- 演示整理：`<demos>\Chart_Demo` 17 台 Delphi、`<demos>\Chart_Demo` 18 台 Lazarus 去掉旧 `Binary/` 后合并；用 `demos/pmmake.pms` 统一生成/修复 35 个工程文件（0 警告，无绝对路径）；Delphi 侧 18 份 README 中 298 行表格全部改成平铺列表。
 - 构建与运行：全量重建 Delphi 17/17（58.8 秒）与 Lazarus 18/18（100.8 秒）；35 台逐一运行，34 台 `--auto` 正常退出，Delphi 296 用 14 页快照验证；62 张 PNG 转 JPG（质量 50）并核对尺寸全部 1440×900。
 
 统计口径：`src/` 353 个源码文件（286 `.pas` + 67 `.inc`）共 214,001 行；`dep/` 的 `.pas`+`.inc` 共 242,892 行；`demos/delphi` 126 个文件（8,109 行），`demos/lazarus` 96 个文件（9,144 行）；全树不含构建产物与中间目录共 834 个文件、81.7 MB（其中截图 4.2 MB）。
@@ -130,7 +130,7 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 - **OpenCV 归属（CVTool 60 单元）**：仓库内 60 个 `Z.MemoryRaster.CVTOOL.*` 单元中有 57 个文件头引用 OpenCV `modules/...` 路径或标注 `Ported from`；适用 OpenCV 4.x **Apache-2.0**（早期 3.x 为 BSD-3-Clause），应保留 OpenCV 版权、NOTICE、修改声明与许可全文（`LICENSES/Apache-2.0.txt` 已收录 Apache-2.0 文本）。不能将 CVTOOL 全部声称为作者独立原创。
 - **ALGLIB 与 NLopt**：`Z.Learn.*.inc` 等数值核与 ALGLIB Free Edition 同源，适用 **GPL-2.0-or-later**（商业授权需另行取得），其中 Cephes/Moshier 特殊函数保留 Stephen L. Moshier 的版权；`Z.Learn.NLOPT.*` 为 NLopt 2.8.0 移植（主体 MIT，Luksan PLIP/PLIS/PNET 子算法为 LGPL-2.1-or-later），应保留版权、许可文本与修改声明。
 - **已整改**：母体旧版 `Z.AES.pas`（文件头称基于 EldoS / Alexander Ionov）与旧版 `Z.Int128.pas`（文件头称基于 eStreamSoftware/delphi-int128，需商业许可）已替换为 Z-H265 洁净实现；本仓库不含这两份旧文件。
-- **残余风险 1 — 内置位图字体资源**：4 个 `.RES`/`.zFont` 文件与字体数据片段由母体 `X:\zAI\FontBuild` 生成，未留原字体名称与许可记录。正式商业发布前需补充授权证明或换用许可明确的开源字体重新生成。
+- **残余风险 1 — 内置位图字体资源**：4 个 `.RES`/`.zFont` 文件与字体数据片段由母体 `<core-lib>\zAI\FontBuild` 生成，未留原字体名称与许可记录。正式商业发布前需补充授权证明或换用许可明确的开源字体重新生成。
 - **残余风险 2 — 其它密码算法**：`dep/Z.Cipher.imp_TSerpent.inc` 注释称参考 Serpent 官方实现，原参考代码未附单独许可；MARS/Twofish/RC6 等为历史整理，未逐一追溯。`Z.AES` 与核心摘要已不含此类问题。
 - **残余风险 3 — 母体路径注释**：源码注释中残留少量母体工作盘路径（非 include、不参与编译），不影响构建，但对外阅读时可忽略。
 - **已排除项**：本仓库不含 H.264/H.265、FFmpeg、MiniAudio、MP3/AAC/FLAC/Opus、BASS 及其它非 Chart 模块；`Z.Sound.pas` 只是无后端门面，不被 demo 引用。

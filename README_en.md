@@ -42,10 +42,10 @@ Z-Chart is the chart branch of the Z graphics stack, built bottom-up in pure Obj
 
 ## Upstream and curation work
 
-- **Source export**: SourceCodeBuilderTool with 10 rules exported `X:\Render` (and its interface subfolders), the `X:\` root, five `X:\ObjectData` units and seven `X:\Learn` units plus `Z.Learn.*.inc`. Final run: `files selected 523 / unchanged 523 / directives ok 284 bad 0 / RESULT SUCCESS` (idempotent).
-- **Compliance fix**: the old `X:\` root `Z.AES.pas` and `Z.Int128.pas` claimed third-party origins without a license; they were dropped in favour of the Z-H265 clean-room implementations, then patched for Delphi 37 (operators, casts, `inline`, `POINTERMATH` and `TAESBuffer` parameters). Both compilers pass 35/35 afterwards. Details in `THIRD_PARTY_NOTICES.md` §1.4.
-- **Dependency closure**: only 10 units outside `X:\` root + Render are referenced, all copied into `dep/`. No H.264/H.265/FFmpeg/audio codec/MiniAudio/BASS dependency exists.
-- **Demos**: `S:\Chart_Demo` (17 Delphi) and `Q:\Chart_Demo` (18 Lazarus) merged without old `Binary/`; `demos/pmmake.pms` regenerated all 35 project files with 0 warnings and no absolute paths; 298 table rows in 18 Delphi demo READMEs were converted to flat lists.
+- **Source export**: SourceCodeBuilderTool with 10 rules exported `<core-lib>\Render` (and its interface subfolders), the `<core-lib>` root, five `<core-lib>\ObjectData` units and seven `<core-lib>\Learn` units plus `Z.Learn.*.inc`. Final run: `files selected 523 / unchanged 523 / directives ok 284 bad 0 / RESULT SUCCESS` (idempotent).
+- **Compliance fix**: the old `<core-lib>` root `Z.AES.pas` and `Z.Int128.pas` claimed third-party origins without a license; they were dropped in favour of the Z-H265 clean-room implementations, then patched for Delphi 37 (operators, casts, `inline`, `POINTERMATH` and `TAESBuffer` parameters). Both compilers pass 35/35 afterwards. Details in `THIRD_PARTY_NOTICES.md` §1.4.
+- **Dependency closure**: only 10 units outside `<core-lib>` root + Render are referenced, all copied into `dep/`. No H.264/H.265/FFmpeg/audio codec/MiniAudio/BASS dependency exists.
+- **Demos**: `<demos>\Chart_Demo` (17 Delphi) and `<demos>\Chart_Demo` (18 Lazarus) merged without old `Binary/`; `demos/pmmake.pms` regenerated all 35 project files with 0 warnings and no absolute paths; 298 table rows in 18 Delphi demo READMEs were converted to flat lists.
 - **Build and run**: full rebuild Delphi 17/17 (58.8 s) and Lazarus 18/18 (100.8 s); 34 demos exited cleanly with `--auto=8`; Delphi 296 was verified via its 14-page snapshot; 62 PNGs were converted to JPG (quality 50) and every image is 1440×900.
 
 Size notes: `src/` has 353 source files (286 `.pas` + 67 `.inc`, 214,001 lines); `dep/` `.pas`+`.inc` total 242,892 lines; `demos/delphi` 126 files (8,109 lines); `demos/lazarus` 96 files (9,144 lines).
@@ -103,7 +103,7 @@ Requirements: Windows x64; Delphi 37 (Studio 37.0) or Lazarus 4.8 / FPC 3.2.2; p
 
 - **No rename, no namespace migration**: all `Z.*` unit and class names stay as in the mother tree. `source-data/pascal-unit-rewriter/job.json` is an empty-rule `pascal-unit-rewrite/v1` spec (`units` / `symbols` / `custom` empty) recording the identity decision.
 - `PascalRewriteModelCli.exe` / `PRP.exe` were not available on the build machine, so no model was generated and no rewrite was executed; the tree remains 100% original names.
-- `dep/Z.AES.pas` and `dep/Z.Int128.pas` are the Z-H265 clean-room implementations with Delphi 37 compatibility patches, not the old `X:\` root versions.
+- `dep/Z.AES.pas` and `dep/Z.Int128.pas` are the Z-H265 clean-room implementations with Delphi 37 compatibility patches, not the old `<core-lib>` root versions.
 
 ## License and legal risk self-assessment
 
@@ -113,9 +113,9 @@ The repository is released under **GPL-3.0-or-later**. Author-written code (Char
 - **OpenCV provenance (60 CVTool units)**: 57 of the 60 `Z.MemoryRaster.CVTOOL.*` units cite OpenCV `modules/...` paths or say `Ported from` in their headers; OpenCV 4.x **Apache-2.0** (earlier 3.x: BSD-3-Clause) applies, so retain OpenCV copyright, NOTICE, modification statements and the full license text (`LICENSES/Apache-2.0.txt` contains Apache-2.0). CVTOOL cannot be described wholesale as original independent work.
 - **ALGLIB and NLopt**: `Z.Learn.*.inc` and related numerical kernels share provenance with ALGLIB Free Edition, which is **GPL-2.0-or-later** (a separate commercial license is required for commercial use), with Cephes/Moshier special functions carrying Stephen L. Moshier's copyright; `Z.Learn.NLOPT.*` is a port of NLopt 2.8.0 (MIT main body; Luksan PLIP/PLIS/PNET subalgorithms are LGPL-2.1-or-later), so retain copyright, license texts and modification notices.
 - **Fixed**: old `Z.AES.pas` (header claimed EldoS / Alexander Ionov origin) and old `Z.Int128.pas` (header claimed eStreamSoftware/delphi-int128 origin requiring a commercial license) are replaced by clean-room versions.
-- **Residual risk 1 — bundled bitmap fonts**: the four `.RES`/`.zFont` files and font data includes came from `X:\zAI\FontBuild` without archived original font names/licenses. Add license proof or regenerate with clearly licensed fonts before commercial release.
+- **Residual risk 1 — bundled bitmap fonts**: the four `.RES`/`.zFont` files and font data includes came from `<core-lib>\zAI\FontBuild` without archived original font names/licenses. Add license proof or regenerate with clearly licensed fonts before commercial release.
 - **Residual risk 2 — other ciphers**: `dep/Z.Cipher.imp_TSerpent.inc` notes reference to the Serpent reference implementation without a separate license note; MARS/Twofish/RC6 are historical Z units not individually traced. `Z.AES` and core digests are clear.
-- **Residual risk 3 — mother-tree path comments**: a few source comments still mention `X:\` paths (non-include, not compiled).
+- **Residual risk 3 — mother-tree path comments**: a few source comments still mention `<core-lib>` paths (non-include, not compiled).
 - **Excluded**: no H.264/H.265, FFmpeg, MiniAudio, MP3/AAC/FLAC/Opus, BASS or other non-chart modules; `Z.Sound.pas` is a backend-less facade unused by demos.
 - **Not legal advice**: this is not a legal opinion and includes no patent FTO analysis; assess residual risks with your own counsel before commercial distribution.
 
