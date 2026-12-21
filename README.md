@@ -124,9 +124,11 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 
 ## 授权与法律风险自评清单
 
-**总体**：本仓库按 GPL-3.0-or-later 发布。作者原创部分（Chart、ScriptChart、DrawEngine、UI、MemoryRaster 原创单元、CVTOOL、demos、docs、Z 基础库闭包中的作者单元）版权归老张（PassByYou888）所有；第三方部分保留原版权与许可。
+**总体**：本仓库按 GPL-3.0-or-later 发布。作者原创部分（Chart、ScriptChart、DrawEngine、UI、MemoryRaster 原创单元、CVTOOL 中独立编写的部分、demos、docs、Z 基础库闭包中的作者单元）版权归老张（PassByYou888）所有；第三方部分（包括 CVTOOL 中引用 OpenCV 源码路径的 57 个单元与 `Z.Learn.*` 数值核）保留原版权与许可。
 
 - **已核实的第三方许可（均与 GPL-3.0-or-later 兼容）**：AGG 2.4 / AggPasMod（AGG 2.4 Public License）、pascal_jls（MIT）、CharLS 参考（BSD-3-Clause）、IJG JPEG（IJG License）、libwebp 派生（BSD-3-Clause）、JsonDataObjects（MIT）、mbed TLS Blowfish 移植（Apache-2.0）、MD5 x64 汇编（MPL-2.0 或 LGPL-3.0-or-later，按 LGPL-3.0-or-later 使用）。许可全文在 `LICENSES/`。
+- **OpenCV 归属（CVTool 60 单元）**：仓库内 60 个 `Z.MemoryRaster.CVTOOL.*` 单元中有 57 个文件头引用 OpenCV `modules/...` 路径或标注 `Ported from`；适用 OpenCV 4.x **Apache-2.0**（早期 3.x 为 BSD-3-Clause），应保留 OpenCV 版权、NOTICE、修改声明与许可全文（`LICENSES/Apache-2.0.txt` 已收录 Apache-2.0 文本）。不能将 CVTOOL 全部声称为作者独立原创。
+- **ALGLIB 与 NLopt**：`Z.Learn.*.inc` 等数值核与 ALGLIB Free Edition 同源，适用 **GPL-2.0-or-later**（商业授权需另行取得），其中 Cephes/Moshier 特殊函数保留 Stephen L. Moshier 的版权；`Z.Learn.NLOPT.*` 为 NLopt 2.8.0 移植（主体 MIT，Luksan PLIP/PLIS/PNET 子算法为 LGPL-2.1-or-later），应保留版权、许可文本与修改声明。
 - **已整改**：母体旧版 `Z.AES.pas`（文件头称基于 EldoS / Alexander Ionov）与旧版 `Z.Int128.pas`（文件头称基于 eStreamSoftware/delphi-int128，需商业许可）已替换为 Z-H265 洁净实现；本仓库不含这两份旧文件。
 - **残余风险 1 — 内置位图字体资源**：4 个 `.RES`/`.zFont` 文件与字体数据片段由母体 `X:\zAI\FontBuild` 生成，未留原字体名称与许可记录。正式商业发布前需补充授权证明或换用许可明确的开源字体重新生成。
 - **残余风险 2 — 其它密码算法**：`dep/Z.Cipher.imp_TSerpent.inc` 注释称参考 Serpent 官方实现，原参考代码未附单独许可；MARS/Twofish/RC6 等为历史整理，未逐一追溯。`Z.AES` 与核心摘要已不含此类问题。

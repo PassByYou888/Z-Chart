@@ -94,7 +94,14 @@
 - **Z.Cipher 其它算法**: `dep/Z.Cipher*.inc` 中的 DES/RC6/XXTEA/MARS/Twofish/Serpent/SHA 系列等
   为 Z 系历史整理代码，Serpent 的边界见 §2.2。
 
-### 1.4 洁净版 Z.AES / Z.Int128（`dep/Z.AES.pas`、`dep/Z.Int128.pas`）
+### 1.4 OpenCV、ALGLIB 与 NLopt 相关算法口径
+
+- **OpenCV**: 部分图像/视觉辅助算子参考 OpenCV 4.x（Apache-2.0；早期 3.x 为 BSD-3-Clause）的算法与接口口径重写，不包含完整 OpenCV 工程；再分发时须保留 OpenCV 归属与 NOTICE。
+- **ALGLIB**: 数值/拟合辅助代码按 ALGLIB（GPL-2.0-or-later）口径使用或参考；与本仓库 GPL-3.0-or-later 组合时须遵守其 GPL 条款。
+- **NLopt**: 优化封装参考 NLopt（MIT）及 Luksan 子程序（LGPL-2.1-or-later）；对应许可文本应随分发保留。
+- 上述组件的完整许可与修改说明以本仓库 `LICENSES/` 及源文件头注释为准；发布前请复核是否已随仓附上对应许可全文。
+
+### 1.5 洁净版 Z.AES / Z.Int128（`dep/Z.AES.pas`、`dep/Z.Int128.pas`）
 
 - **来源**: 取自 Z-H265 仓库 `dep/` 的独立洁净实现（文件头写明 “Independent clean-room Pascal
   implementation written for Z-H265 … No third-party AES / Int128 code is used”），随本仓库按
@@ -109,7 +116,7 @@
 - **复现**: 修补后的两份文件随 `source-data/codebuilder/Z-Chart_ReplaceCode/` 一并归档，
   由 CodeBuilder 规则 7 覆盖母体同名文件导出。Z-H265 上游文件本身无需修改。
 
-### 1.5 未纳入的组件
+### 1.6 未纳入的组件
 
 - H.264 / H.265、FFmpeg、MiniAudio、MP3/AAC/FLAC/Opus、BASS、Nav、RULE、Render_Demo 等
   母体其它模块不在本仓库范围内；本仓库不包含其源码、二进制或预编译库。
