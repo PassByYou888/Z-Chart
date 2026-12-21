@@ -1,0 +1,9 @@
+chart bar
+title: Revenue from a CSV file
+subtitle: data: _296_ScriptChart_Overview_sales.csv resolves next to this script
+footer: source: warehouse extract
+x: 季度 | category
+y: 营收 | integer
+data: _296_ScriptChart_Overview_sales.csv
+series 营收
+series 目标: type=line; color=#8a8f98; marker=diamond
