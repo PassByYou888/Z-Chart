@@ -24,7 +24,7 @@
 
 - `job.json` — `pascal-unit-rewrite/v1` 任务单，`units` / `symbols` / `custom` 均为空（空规则）。
   用户本轮没有要求新的命名空间前缀，因此按 Z 系发布规则保持 `Z.*` 原文件名与原类名，不自行改名。
-- 如实说明：本次在 TestHost-3 构建机上未找到 `PascalRewriteModelCli.exe` / `PRP.exe` 可执行文件，
+- 如实说明：本次在 CPU 环境 构建机上未找到 `PascalRewriteModelCli.exe` / `PRP.exe` 可执行文件，
   因此没有生成 `Z-Chart_Model.OX2`，也没有运行 `PRP.exe` 改写；仓库单元路径与类名保持 100% 原名，
   与空规则模型的预期结果一致。`job.json` 留档以便在装有 PRP 的机器上补跑：
   `PascalRewriteModelCli.exe build --spec pascal-unit-rewriter\job.json`，再

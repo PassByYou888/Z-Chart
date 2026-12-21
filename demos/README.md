@@ -20,7 +20,7 @@ pmmake --build-tree=demos\delphi  --jobs=6 --mode=Release --rebuild
 ```
 
 - 产物输出到 `demos/lazarus/Binary/`（18 个 exe）与 `demos/delphi/Binary/`（17 个 exe），中间文件进 `Temp/`。
-- 2026-12-21 在 TestHost-3 实测：Lazarus 4.8 / FPC 3.2.2 Win64 18/18 通过（100.8 秒）；Delphi 37 Win64 17/17 通过（58.8 秒）。
+- 2026-12-21 在 CPU 环境 实测：Lazarus 4.8 / FPC 3.2.2 Win64 18/18 通过（100.8 秒）；Delphi 37 Win64 17/17 通过（58.8 秒）。
 - 也可以直接用 Lazarus IDE 打开任意 `.lpi`，或在 Delphi 中打开任意 `.dproj` 编译；工程内的搜索路径均为相对路径。
 
 ## 运行与截图参数

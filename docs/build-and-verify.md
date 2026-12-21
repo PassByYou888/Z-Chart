@@ -1,6 +1,6 @@
 # 构建与验证记录（2026-12-21）
 
-本页记录 Z-Chart 发布前在构建机 TestHost-3（Windows，PowerShell）上对仓库快照做的全量导出、编译、运行与截图验证。
+本页记录 Z-Chart 发布前在构建机 CPU 环境（Windows，PowerShell）上对仓库快照做的全量导出、编译、运行与截图验证。
 所有数字来自当次命令输出与日志；二进制与日志未入库，只在本页留档。
 
 ## 1. 源码导出（SourceCodeBuilderTool）
