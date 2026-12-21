@@ -1,0 +1,43 @@
+# Z-Chart
+
+> Pure Object Pascal chart and script-chart stack for Delphi 37 and Free Pascal 3.2.2 / Lazarus 4.8 (Windows x64): Chart engine (33 units), ScriptChart flow diagrams and chart documents (13 files), DrawEngine + UI system with FMX/VCL/LCL/OpenGL interfaces, MemoryRaster raster engine + CVTool (110 files), AGG 2.4 / AggPasMod (158 files), pascal_jls JPEG-LS (10 units), plus the Z foundation dependency closure.
+
+- Repository: https://github.com/PassByYou888/Z-Chart
+- License: GPL-3.0-or-later (see LICENSE, THIRD_PARTY_NOTICES.md, LICENSES/)
+- Language: Object Pascal (Delphi 37 + FPC 3.2.2)
+- Size: src/ 360 files (286 pas + 67 inc + 2 rc + 2 RES + 2 zFont + 1 lpk), 214,001 lines of pas/inc; dep/ 163 files (66 pas + 93 inc + 2 asm + 2 obj), 242,892 lines of pas/inc; demos/ 35 projects (17 Delphi + 18 Lazarus); 62 screenshots (JPG q50, 1440x900)
+- Build status: 2026-12-21 full rebuild on Windows x64 — Delphi 37.0 demos 17/17 OK (58.8 s); Lazarus 4.8 / FPC 3.2.2 demos 18/18 OK (100.8 s); 34 demos ran headless with `--auto=8` and exited cleanly; Delphi 296 verified with 14-page `--snapshot-all` (all STATUS=OK); Linux/macOS untested
+- Naming: original `Z.*` unit and class names kept unchanged; no rename performed (identity PRP job spec in source-data/pascal-unit-rewriter/job.json)
+
+## Layout
+
+- `src/` — Z-Chart engine units keeping `Z.*` names: Z.DrawEngine.Chart.* (33), Z.DrawEngine.ScriptChart.* (3 pas + 10 inc), DrawEngine core (Z.DrawEngine, BoxListTool, Coord3D, Coord3D.Scene, Node, PictureViewer), Z.DrawEngine.UI.* (12), FMX/VCL/LCL+OpenGL interfaces (8), Z.MemoryRaster.* (110 incl. 60 Z.MemoryRaster.CVTOOL.*), Z.Agg.* (158), Z.JLS.* (10), Z.Sound.pas, Z.ZDB2.Raster.pas, ZDrawEngineLCLOpenGL.pas/.lpk, bitmap font resources
+- `dep/` — Z foundation closure: Z.Core (+20 inc), Z.PascalStrings, Z.UPascalStrings, Z.UnicodeMixedLib, Z.ZDB2, Z.ZDB, Z.Json, Z.Cipher, Z.MD5 (+32/64 asm/obj), Z.Delphi.JsonDataObjects, Z.AES, Z.Int128, geometry/cadencer/stream/container units, Z.MediaCenter, Z.Learn.* / Z.Industry.Common/SPC subset required by Chart.Learn
+- `demos/` — delphi/ (17 FMX/VCL projects, 280–296), lazarus/ (18 LCL projects, 280–297 incl. 297 Chart Camera Lab), Common units, pmmake.pms, screenshots/ (62 jpg)
+- `docs/` — build-and-verify.md, module-map.md, screenshots.md
+- `source-data/` — codebuilder/Z-Chart.code_cfg + Z-Chart_ReplaceCode/{Z.AES.pas,Z.Int128.pas}, pascal-unit-rewriter/job.json
+- `LICENSES/` — third-party license texts; `LICENSE` — GPL-3.0-or-later with project attribution header; `THIRD_PARTY_NOTICES.md` — origins and residual risks
+- `.scb_manifest` — export-time manifest of the 523 source files
+
+## How to use
+
+- Add `src` and `dep` to the compiler search path (Delphi DCC_UnitSearchPath or Lazarus Other Unit Files); `{$I Z.Define.inc}` resolves from `dep/`. Typical uses: `Z.DrawEngine.Chart, Z.DrawEngine.Chart.All, Z.DrawEngine.ScriptChart, Z.DrawEngine, Z.MemoryRaster`.
+- Build a single demo: open `demos/lazarus/*/*.lpi` in Lazarus 4.8 or `demos/delphi/*/*.dproj` in Delphi 37; or `lazbuild <file>.lpi` / `msbuild <file>.dproj /p:Config=Release`.
+- Whole tree: `pmmake --build-tree=demos\lazarus --jobs=8 --mode=Release --rebuild` and (after `rsvars.bat`) `pmmake --build-tree=demos\delphi --jobs=6 --mode=Release --rebuild` (pmmake 1.1).
+- Headless screenshot: run an exe from its output directory with `--auto=8 --mode=raster --theme=learn` (writes `_screen.png`, `_run.log`, `_data.json`; `--auto=<frames>` closes after N painted frames).
+- ScriptChart 296: copy `_296_ScriptChart_Overview/data/*.csv|*.chart` next to the exe; Delphi dumps 14 pages with `--snapshot-all <dir> --theme learn --mode raster`, Lazarus with `--export-all=<dir> --theme learn --mode raster`.
+
+## Capability notes
+
+- Chart: `TChart` facade with 30-theme registry; flat types line, area, bar/stacked, box, candle, pie/donut, scatter, histogram, heatmap, hierarchy, ROC, error bar, composite; 3D solid/depth/surface/projection decorators; 2D/3D effect series (violin, Sankey ribbons, sunburst, slopes, hex density bins, voxels, waterfall curtains, extruded rings, ...); Demo 285 eleven small multiples, 286 theme lab, 287 dense-data stress lab with measured render time.
+- ScriptChart: `TScriptChart` flowcharts (`flowchart` TD/LR, `userflow` LR, `block` TD/LR; nine node shapes, edge styles, subgraph, cycle routing, notes, CJK labels) and `ChartDoc` chart documents (bar/line/combo, stacked, pie/donut, scatter, log10, heatmap, CSV file data, warnings, script-side theme, Markdown export); 14-page demo 296.
+- Render engine: pure CPU rasterization via FMX, VCL or Lazarus LCL/OpenGL; UI units Anim, App, Combo, Core, Image, List, Popup, Text, Theme, Types, Widgets, Window.
+- Raster: PNG, JPEG (IJG-derived), JPEG-LS (pascal_jls), WebP (libwebp-derived), bitmap fonts, morphology, motion, document text detector, 60 CVTool units (compile-verified only; no accuracy benchmark).
+- Z.AES / Z.Int128: Z-H265 clean-room implementations (FIPS-197 AES and 128-bit integer) with Delphi 37 compatibility patches in this repository.
+
+## Exclusions and disclosures
+
+- Not included: H.264/H.265, FFmpeg, MiniAudio, MP3/AAC/FLAC/Opus, BASS, Nav, RULE and other non-chart mother-tree modules; `Z.Sound.pas` is a backend-less facade unused by demos.
+- Third-party licenses: AGG 2.4 / AggPasMod; pascal_jls (MIT); CharLS reference (BSD-3-Clause); IJG JPEG; libwebp-derived (BSD-3-Clause); JsonDataObjects (MIT); mbed TLS Blowfish port (Apache-2.0); MD5 x64 (MPL-2.0 or LGPL-3.0-or-later). Residual risks: bundled bitmap font resources lack an archived font license record; Serpent reference note and MARS/Twofish/RC6 history not fully traced; a few comments mention mother-tree `X:\` paths.
+- Not legal advice; no patent FTO analysis; no accuracy/fitness warranty for Chart.Learn helpers.
+- Legacy `X:\` root Z.AES.pas / Z.Int128.pas were removed; only the clean-room patched versions are shipped.
