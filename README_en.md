@@ -404,3 +404,21 @@ Depth 3D gallery: Z used as a real data dimension for depth projection (LCL buil
 ![Lazarus 296 14 Chinese chart document (CJK)](demos/screenshots/lazarus_scriptchart_296_14_cjk_chart.jpg)
 
 14 Chinese chart document (CJK): script-side theme, category axis, legend inside (LCL build).
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Rendering & Graphics (S09)
+- Algorithms (S10)
+- Core Library (S01)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 418,489
+- Physical lines: 533,590
+- Code files: 630
+- Language breakdown: Pascal 418,074 (99.9%); ASM 415 (0.1%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
