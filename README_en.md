@@ -8,6 +8,8 @@
 - Chinese main document: [`README.md`](README.md); machine-readable summary: [`llms.txt`](llms.txt)
 - License: GPL-3.0-or-later (third-party components: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`LICENSES/`](LICENSES/))
 
+---
+
 ## What this is
 
 Z-Chart is the chart branch of the Z graphics stack, built bottom-up in pure Object Pascal:
@@ -29,6 +31,8 @@ Z-Chart is the chart branch of the Z graphics stack, built bottom-up in pure Obj
 
 ![Lazarus 297 Chart Camera Lab: two lenses, a cutaway and gauges from one camera record](demos/screenshots/lazarus_chart_297_Chart_CameraLab.jpg)
 
+---
+
 ## Module matrix
 
 - `src/Z.DrawEngine.Chart.*` — 33 `.pas`: facade, 14 shared/layout units, 12 flat chart types, 6 3D/projection units, 1 Learn helper.
@@ -42,6 +46,8 @@ Z-Chart is the chart branch of the Z graphics stack, built bottom-up in pure Obj
 - `demos/` — 17 Delphi projects + 18 Lazarus projects (35 demos, numbered 280–297), one `pmmake.pms`, 62 real screenshots.
 - `docs/`, `source-data/`, `LICENSES/` — build/verification record, unit map, screenshot index, CodeBuilder config and overlay, rewrite job spec, third-party license texts.
 
+---
+
 ## Upstream and curation work
 
 - **Source export**: SourceCodeBuilderTool with 10 rules exported `<core-lib>\Render` (and its interface subfolders), the `<core-lib>` root, five `<core-lib>\ObjectData` units and seven `<core-lib>\Learn` units plus `Z.Learn.*.inc`. Final run: `files selected 523 / unchanged 523 / directives ok 284 bad 0 / RESULT SUCCESS` (idempotent).
@@ -52,12 +58,16 @@ Z-Chart is the chart branch of the Z graphics stack, built bottom-up in pure Obj
 
 Size notes: `src/` has 353 source files (286 `.pas` + 67 `.inc`, 214,001 lines); `dep/` `.pas`+`.inc` total 242,892 lines; `demos/delphi` 126 files (8,109 lines); `demos/lazarus` 96 files (9,144 lines).
 
+---
+
 ## Ready to use
 
 - Open any project under `demos/delphi/` or `demos/lazarus/` to see complete API usage; there is no package manager and no external dependency outside `src/` and `dep/`.
 - Add `src/` and `dep/` to your compiler search path (Delphi `DCC_UnitSearchPath`, Lazarus Other Unit Files) and `uses Z.DrawEngine.Chart, Z.DrawEngine.Chart.All;`; `Z.Define.inc` comes from `dep/`.
 - `Z.DrawEngine.ScriptChart` renders flowcharts or chart documents from text; see the 14-page demo `_296_ScriptChart_Overview`.
 - `--mode=raster --theme=learn` renders without a GPU or OpenGL driver, suitable for headless servers and automated screenshots.
+
+---
 
 ## Repository layout
 
@@ -68,6 +78,8 @@ Size notes: `src/` has 353 source files (286 `.pas` + 67 `.inc`, 214,001 lines);
 - `source-data/` — `codebuilder/` config and overlay, `pascal-unit-rewriter/job.json` (identity spec).
 - `LICENSES/`, `LICENSE`, `THIRD_PARTY_NOTICES.md` — license texts, project license, third-party notices and risk disclosure.
 - `.scb_manifest` — per-file export manifest for the 523 source files.
+
+---
 
 ## Quick start
 
@@ -80,6 +92,8 @@ Requirements: Windows x64; Delphi 37 (Studio 37.0) or Lazarus 4.8 / FPC 3.2.2; p
 3. Run `demos/lazarus/Binary/*.exe` or `demos/delphi/Binary/*.exe`; for unattended screenshots use `xxx.exe --auto=8 --mode=raster --theme=learn` (`--auto=<frames>`).
 4. Demo 296 needs the two files from `_296_ScriptChart_Overview/data/` copied next to the exe. Delphi uses `--snapshot-all <dir>`, Lazarus uses `--export-all=<dir>` to dump its 14 pages.
 
+---
+
 ## Unit map
 
 - Chart engine `Z.DrawEngine.Chart.*`: facade `Chart`, registry `All`, shared units `Base/Data/Canvas/Axis/Legend/Reference/Series/Window/Scene/Space/Composite/ScriptBoard`, types `Line/Area/Bar/Box/Candle/Pie/Scatter/Histogram/Heatmap/Hierarchy/Roc/ErrorBar`, 3D `Depth3D/Project3D/ProjectDisc/Solid3D/Disc3D/Surface3D`, helper `Learn`.
@@ -88,9 +102,13 @@ Requirements: Windows x64; Delphi 37 (Studio 37.0) or Lazarus 4.8 / FPC 3.2.2; p
 - Raster: `Z.MemoryRaster.pas`, `PNG.pas` + includes, 11 `JPEG.*` units, `WEBP.*`, font resources, morphology and 60 `CVTOOL.*` units.
 - Dependencies: Z core/containers/streams/ZDB/ZDB2/JSON/Cipher/MD5 plus the Learn/Industry subset. Full per-unit map: [`docs/module-map.md`](docs/module-map.md).
 
+---
+
 ## Demo catalogue
 
 35 demos numbered 280–297; per-demo notes in [`demos/README.md`](demos/README.md) (Chinese), per-screenshot notes in [`docs/screenshots.md`](docs/screenshots.md). Highlights: 280 overview, 281 trends/gaps/stacking, 282 distribution/uncertainty, 283 classifier evidence (ROC/confusion/PRF), 284 financial views, 285 eleven small multiples, 286 thirty-theme lab, 287 dense-data stress lab, 288 analytics workbench, 289–290 solid and depth 3D, 291–295 2D/3D effect galleries, 296 ScriptChart 14 pages, 297 Chart Camera Lab (Lazarus only).
+
+---
 
 ## Build verification
 
@@ -101,11 +119,15 @@ Requirements: Windows x64; Delphi 37 (Studio 37.0) or Lazarus 4.8 / FPC 3.2.2; p
 - Screenshots: 62 PNG → JPG q50, 8,593,993 B → 4,185,608 B, all 62 images 1440×900.
 - Evidence and reproduction: [`docs/build-and-verify.md`](docs/build-and-verify.md).
 
+---
+
 ## Naming and migration
 
 - **No rename, no namespace migration**: all `Z.*` unit and class names stay as in the mother tree. `source-data/pascal-unit-rewriter/job.json` is an empty-rule `pascal-unit-rewrite/v1` spec (`units` / `symbols` / `custom` empty) recording the identity decision.
 - `PascalRewriteModelCli.exe` / `PRP.exe` were not available on the build machine, so no model was generated and no rewrite was executed; the tree remains 100% original names.
 - `dep/Z.AES.pas` and `dep/Z.Int128.pas` are the Z-H265 clean-room implementations with Delphi 37 compatibility patches, not the old `<core-lib>` root versions.
+
+---
 
 ## License and legal risk self-assessment
 
@@ -121,6 +143,8 @@ The repository is released under **GPL-3.0-or-later**. Author-written code (Char
 - **Excluded**: no H.264/H.265, FFmpeg, MiniAudio, MP3/AAC/FLAC/Opus, BASS or other non-chart modules; `Z.Sound.pas` is a backend-less facade unused by demos.
 - **Not legal advice**: this is not a legal opinion and includes no patent FTO analysis; assess residual risks with your own counsel before commercial distribution.
 
+---
+
 ## Algorithms, copyright, patents, licenses
 
 - Copyright: original source, documentation, demos and screenshots belong to 老张 (PassByYou888); third-party derivative files keep upstream notices.
@@ -128,11 +152,15 @@ The repository is released under **GPL-3.0-or-later**. Author-written code (Char
 - Patents: no video/audio codec standards are included; image libraries and the chart engine are provided as general graphics/math code with no express or implied patent grant. Chart.Learn helpers come with no accuracy or fitness warranty.
 - Compatibility: MIT / BSD-3-Clause / Apache-2.0 / IJG / AGG 2.4 and LGPL-3.0-or-later components are combined into the GPL-3.0-or-later work; LGPL components ship as relinkable objects together with source. Details in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
+---
+
 ## Related Z projects
 
 - **Z-H265** — HEVC codec; source of the clean-room `Z.AES.pas` / `Z.Int128.pas`.
 - **zGameWare** — Z game/rendering release under the `GW.*` namespace; template for README sections, compliance docs and pmmake conventions.
 - **Z-Raster** — raster/rendering release; **Z-NLP** — NLP release and template for the empty-rule PRP job spec; **Z-CVTool** — computer-vision toolbox sharing the CVTOOL unit family.
+
+---
 
 ## Known limitations and exclusions
 
@@ -143,9 +171,47 @@ The repository is released under **GPL-3.0-or-later**. Author-written code (Char
 - Not included: H.264/H.265, FFmpeg, MiniAudio, MP3/AAC/FLAC/Opus, BASS, Nav, RULE, other non-chart modules; no prebuilt binaries in the source tree.
 - Missing license record for bundled bitmap fonts (see residual risk 1).
 
-## Author
+---
 
-老张 (PassByYou888) — 2026. Repository: <https://github.com/PassByYou888/Z-Chart>.
+## Dependencies
+
+- This repository is a standalone project and declares no mandatory dependency on other repositories in the family; toolchains, third-party components, models and other build/runtime requirements are described in the corresponding sections above.
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Rendering & Graphics (S09)
+- Algorithms (S10)
+- Core Library (S01)
+
+---
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 418,489
+- Physical lines: 533,590
+- Code files: 630
+- Language breakdown: Pascal 418,074 (99.9%); ASM 415 (0.1%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
+
+---
+
+## Hypothetical AI Regeneration Cost Estimate
+
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+>
+> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
+
+- Source size: about 5,015,573 tokens (estimated at 3.34 characters/token)
+- Estimated token consumption: about 100,311,460 input tokens, about 40,124,584 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥1,986 ($280)
+- Claude (Claude Sonnet 5.5/5.6): about ¥4,273 ($602)
+- GPT (GPT-6.2 Sol): about ¥4,273 ($602)
+
+---
 
 ## Screenshot gallery (62 images, 1440×900)
 
@@ -409,32 +475,6 @@ Depth 3D gallery: Z used as a real data dimension for depth projection (LCL buil
 
 ---
 
-## Technology Systems
+## Author
 
-Classified by source files:
-
-- Rendering & Graphics (S09)
-- Algorithms (S10)
-- Core Library (S01)
-
-## Code Statistics
-
-- Code lines (non-empty, non-comment): 418,489
-- Physical lines: 533,590
-- Code files: 630
-- Language breakdown: Pascal 418,074 (99.9%); ASM 415 (0.1%)
-- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
-
----
-
-## Hypothetical AI Regeneration Cost Estimate
-
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
->
-> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
-
-- Source size: about 5,015,573 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 100,311,460 input tokens, about 40,124,584 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥1,986 ($280)
-- Claude (Claude Sonnet 5.5/5.6): about ¥4,273 ($602)
-- GPT (GPT-6.2 Sol): about ¥4,273 ($602)
+老张 (PassByYou888) — 2026. Repository: <https://github.com/PassByYou888/Z-Chart>.

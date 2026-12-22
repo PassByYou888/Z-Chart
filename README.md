@@ -8,6 +8,8 @@
 - 中文文档即本页；英文对应 [`README_en.md`](README_en.md)；机器可读摘要 [`llms.txt`](llms.txt)
 - 许可：GPL-3.0-or-later（第三方组件见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 [`LICENSES/`](LICENSES/)）
 
+---
+
 ## 这是什么
 
 Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状的封装，而是一整套自底向上的纯 Pascal 绘制栈：
@@ -29,6 +31,8 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 
 ![Lazarus 297 Chart Camera Lab：同一相机记录下的两种镜头、剖切与仪表](demos/screenshots/lazarus_chart_297_Chart_CameraLab.jpg)
 
+---
+
 ## 模块矩阵
 
 - `src/Z.DrawEngine.Chart.*` — 33 个 `.pas`：`TChart` 门面、14 个公共/布局单元、12 种平面图表、6 个 3D 投影与立体装饰单元、1 个统计学习辅助单元。
@@ -42,6 +46,8 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 - `demos/` — 17 个 Delphi 工程 + 18 个 Lazarus 工程（共 35 台，编号 280–297），统一 `pmmake.pms`，62 张实拍截图。
 - `docs/`、`source-data/`、`LICENSES/` — 构建验证记录、单元地图、截图索引、CodeBuilder 配置与覆盖层、改名任务单、第三方许可全文。
 
+---
+
 ## 上游来源与整理工作量
 
 本仓库由母体工作盘导出后整理为独立发行树，所有源文件保留原名，整理过程可复核：
@@ -54,12 +60,16 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 
 统计口径：`src/` 353 个源码文件（286 `.pas` + 67 `.inc`）共 214,001 行；`dep/` 的 `.pas`+`.inc` 共 242,892 行；`demos/delphi` 126 个文件（8,109 行），`demos/lazarus` 96 个文件（9,144 行）；全树不含构建产物与中间目录共 834 个文件、81.7 MB（其中截图 4.2 MB）。
 
+---
+
 ## 拿来就能用
 
 - **直接编译演示**：克隆后打开 `demos/delphi/` 或 `demos/lazarus/` 下任意工程即可看到完整 API 用法；无需第三方包管理器，全部依赖都在 `src/` 与 `dep/`。
 - **接入自己的工程**：把仓库的 `src/` 与 `dep/` 两个目录加入编译器搜索路径（Delphi 用 `DCC_UnitSearchPath`，Lazarus 用 Other Unit Files），`uses Z.DrawEngine.Chart, Z.DrawEngine.Chart.All;` 即可开始；`Z.Define.inc` 由 `dep/` 提供。
 - **脚本出图**：`Z.DrawEngine.ScriptChart` 接受文本脚本（流程图或 `chart` 文档）渲染成图，参考 `demos/*/_296_ScriptChart_Overview` 的 14 页样例、数据文件与导出参数。
 - **纯软光栅输出**：`--mode=raster --theme=learn` 不依赖 GPU 与 OpenGL 驱动，适合服务器/虚拟机离线出图与自动化截图。
+
+---
 
 ## 仓库结构
 
@@ -70,6 +80,8 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 - `source-data/` — `codebuilder/`（配置与覆盖层）、`pascal-unit-rewriter/job.json`（空规则身份任务单）。
 - `LICENSES/`、`LICENSE`、`THIRD_PARTY_NOTICES.md` — 许可全文、项目许可、第三方归属与风险披露。
 - `.scb_manifest` — SourceCodeBuilderTool 导出的逐文件清单（供复核 523 个源文件）。
+
+---
 
 ## 快速开始
 
@@ -82,6 +94,8 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 3. 运行：`demos/lazarus/Binary/*.exe` 或 `demos/delphi/Binary/*.exe`；无人值守截图用 `xxx.exe --auto=8 --mode=raster --theme=learn`（`--auto=<帧数>`）。
 4. 296 专属：把 `_296_ScriptChart_Overview/data/` 下两个数据文件复制到 exe 同目录；Delphi 用 `--snapshot-all <目录>`、Lazarus 用 `--export-all=<目录>` 导出 14 页。
 
+---
+
 ## 单元地图
 
 - 图表引擎 `Z.DrawEngine.Chart.*`：`Chart`（门面）、`All`（注册）、`Base/Data/Canvas/Axis/Legend/Reference/Series/Window/Scene/Space/Composite/ScriptBoard`，图表类型 `Line/Area/Bar/Box/Candle/Pie/Scatter/Histogram/Heatmap/Hierarchy/Roc/ErrorBar`，三维 `Depth3D/Project3D/ProjectDisc/Solid3D/Disc3D/Surface3D`，以及 `Learn`。
@@ -89,6 +103,8 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 - 渲染与 UI：`Z.DrawEngine` 核心 6 单元、`Z.DrawEngine.UI.*` 12 单元、`DrawInterfaceInFMX` / `DrawInterfaceInVCL` / `LCL_Opengl` / `LCLDrawEngineControl` / `LCLDrawEngineImage` 接口。
 - 光栅：`Z.MemoryRaster.pas`、`PNG.pas` + 片段、`JPEG.*` 11 单元、`WEBP.*`、字体资源、形态学与 `CVTOOL.*` 60 单元。
 - 依赖：Z 核心/容器/流/ZDB/ZDB2/JSON/Cipher/MD5 + Learn/Industry 子集（完整逐单元清单见 [`docs/module-map.md`](docs/module-map.md)）。
+
+---
 
 ## Demo 清单
 
@@ -108,6 +124,8 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 - 296 ScriptChart 总览 — 流程图与图表文档共 14 页：TD/LR、9 种形状、block 扇入扇出、中文标签、柱线组合、堆叠、饼/环、散点、log10、热力图、CSV 读入、3 条警告容错、中文图表主题（Delphi / Lazarus）。
 - 297 Chart Camera Lab — 一条相机记录、两种镜头角（pie3dproj 30°/78°）、donut3dproj 剖切与 gauge3dproj 仪表（仅 Lazarus）。
 
+---
+
 ## 构建验证记录
 
 - 导出：523 个源文件，二次运行 `unchanged 523`，幂等；284 条编译指令全部正常、0 条坏指令。
@@ -117,12 +135,16 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 - 截图：62 张 PNG → JPG q50，8,593,993 B → 4,185,608 B，62/62 尺寸 1440×900。
 - 证据与复现：见 [`docs/build-and-verify.md`](docs/build-and-verify.md)。
 
+---
+
 ## 命名与迁移说明
 
 - 本轮发布**未改名、未迁移命名空间**：`src/` 与 `dep/` 保留母体 `Z.*` 原名（`Z.DrawEngine.*`、`Z.MemoryRaster.*`、`Z.Agg.*`、`Z.JLS.*` 等），用户未指定新前缀，按 Z 系发布规则命名权归人类。
 - `source-data/pascal-unit-rewriter/job.json` 是 `pascal-unit-rewrite/v1` 的空规则任务单（`units` / `symbols` / `custom` 均为空），记录「本轮不发生改名」。构建机上未找到 `PascalRewriteModelCli.exe` / `PRP.exe`，因此未生成执行模型、未运行改写；仓库内容保持原名，与空规则预期一致。
 - `dep/` 中 `Z.AES.pas` 与 `Z.Int128.pas` 不是母体旧版：前者来自 Z-H265 洁净实现并加 Delphi 37 兼容修补，后者同样；文件头许可声明已核对，详见第三方说明 §1.4。
 - 若将来需要改名，可在装有 PRP 的机器上对 `source-data/pascal-unit-rewriter/job.json` 填入新前缀规则后重新生成模型执行；本仓库未预置任何改名后代码。
+
+---
 
 ## 授权与法律风险自评清单
 
@@ -138,6 +160,8 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 - **已排除项**：本仓库不含 H.264/H.265、FFmpeg、MiniAudio、MP3/AAC/FLAC/Opus、BASS 及其它非 Chart 模块；`Z.Sound.pas` 只是无后端门面，不被 demo 引用。
 - **未做的声明**：本清单不是法律意见，也不提供专利 FTO（自由实施）分析；商业分发前请结合自己的法务流程评估上述残余风险。
 
+---
+
 ## 算法、著作权、专利与许可
 
 - **著作权**：作者原创源码、文档、演示与截图归老张（PassByYou888）；第三方派生文件在文件头或 `THIRD_PARTY_NOTICES.md` 标明上游作者。
@@ -145,13 +169,7 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 - **专利**：本仓库不包含视频/音频编解码标准；图像库（AGG、IJG、libwebp、pascal_jls）与图表引擎按通用图形/数学算法提供，不附带任何明示或暗示的专利授权。Chart.Learn 的统计与学习算法只作绘图辅助，不附带准确性或适销性担保。
 - **许可兼容性**：MIT / BSD-3-Clause / Apache-2.0 / IJG / AGG 2.4 与 LGPL-3.0-or-later 组件并入 GPL-3.0-or-later 组合作品；LGPL 组件以可重新链接的汇编/对象形式随源码分发，源码同时提供。逐项见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 
-## 相关 Z 系项目
-
-- **Z-H265** — HEVC 编解码；本仓库洁净版 `Z.AES.pas` / `Z.Int128.pas` 的来源。
-- **zGameWare** — Z 系游戏/渲染发行仓库（GW.* 命名空间，由 Z.* 改名）；本仓库的 README 章节结构、合规文档模板与 pmmake 约定参考了它。
-- **Z-Raster** — 光栅与渲染相关发行。
-- **Z-NLP** — Z 系自然语言处理发行；`source-data/pascal-unit-rewriter/` 的空规则任务单格式参考了它。
-- **Z-CVTool** — 计算机视觉工具箱；本仓库 `src/Z.MemoryRaster.CVTOOL.*` 为其同源单元。
+---
 
 ## 已知限制与未纳入项
 
@@ -162,9 +180,51 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 - 未纳入 H.264/H.265、FFmpeg、MiniAudio、MP3/AAC/FLAC/Opus、BASS、Nav、RULE 及母体其它非 Chart 模块；无 Linux 二进制与预编译包（本轮 Release 如需预编译 exe 另行附件发布）。
 - 内置字体资源的许可记录缺失（见上节残余风险 1）。
 
-## 作者
+---
 
-老张（PassByYou888）— 2026。仓库与问题反馈：<https://github.com/PassByYou888/Z-Chart>。
+## 相关 Z 系项目
+
+- **Z-H265** — HEVC 编解码；本仓库洁净版 `Z.AES.pas` / `Z.Int128.pas` 的来源。
+- **zGameWare** — Z 系游戏/渲染发行仓库（GW.* 命名空间，由 Z.* 改名）；本仓库的 README 章节结构、合规文档模板与 pmmake 约定参考了它。
+- **Z-Raster** — 光栅与渲染相关发行。
+- **Z-NLP** — Z 系自然语言处理发行；`source-data/pascal-unit-rewriter/` 的空规则任务单格式参考了它。
+- **Z-CVTool** — 计算机视觉工具箱；本仓库 `src/Z.MemoryRaster.CVTOOL.*` 为其同源单元。
+
+---
+
+## 技术体系构成
+
+按项目源码文件归类：
+
+- 渲染与图形体系（S09）
+- 算法体系（S10）
+- 基础库体系（S01）
+
+---
+
+## 代码量统计
+
+- 代码行（非空、非注释）：418,489 行
+- 物理行：533,590 行
+- 代码文件：630 个
+- 语言构成：Pascal 418,074 行（99.9%）；ASM 415 行（0.1%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
+
+---
+
+## AI 重生成成本假设估算
+
+> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
+>
+> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
+
+- 源码规模：约 5,015,573 tokens（按 3.34 字符/token 抽样换算）
+- 假设 token 消耗：输入约 100,311,460 tokens、输出约 40,124,584 tokens
+- DeepSeek（deepseek-v4-pro 白天价）：约 ¥1,986（$280）
+- Claude（Claude Sonnet 5.5/5.6）：约 ¥4,273（$602）
+- GPT（GPT-6.2 Sol）：约 ¥4,273（$602）
+
+---
 
 ## 截图图库（62 张，1440×900）
 
@@ -428,32 +488,6 @@ Z-Chart 来自 Z 系图形栈的图表分支。它不是一个只有折线柱状
 
 ---
 
-## 技术体系构成
+## 作者
 
-按项目源码文件归类：
-
-- 渲染与图形体系（S09）
-- 算法体系（S10）
-- 基础库体系（S01）
-
-## 代码量统计
-
-- 代码行（非空、非注释）：418,489 行
-- 物理行：533,590 行
-- 代码文件：630 个
-- 语言构成：Pascal 418,074 行（99.9%）；ASM 415 行（0.1%）
-- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
-
----
-
-## AI 重生成成本假设估算
-
-> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
->
-> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
-
-- 源码规模：约 5,015,573 tokens（按 3.34 字符/token 抽样换算）
-- 假设 token 消耗：输入约 100,311,460 tokens、输出约 40,124,584 tokens
-- DeepSeek（deepseek-v4-pro 白天价）：约 ¥1,986（$280）
-- Claude（Claude Sonnet 5.5/5.6）：约 ¥4,273（$602）
-- GPT（GPT-6.2 Sol）：约 ¥4,273（$602）
+老张（PassByYou888）— 2026。仓库与问题反馈：<https://github.com/PassByYou888/Z-Chart>。
