@@ -1,0 +1,34 @@
+Z-Chart
+Copyright (C) 2026 老张 (PassByYou888)
+
+The original Z-Chart source code under src\, dep\ (author-written parts),
+demos\, docs\, source-data\, the documentation and the root files are
+licensed under the GNU General Public License, version 3 or later
+(GPL-3.0-or-later), except for third-party portions identified in
+THIRD_PARTY_NOTICES.md and LICENSES\. Those third-party portions retain
+their upstream copyrights and licenses; the documented upstream licenses
+are compatible with GPL-3.0-or-later.
+
+src\ carries the Z-Chart rendering and chart stack, keeping the original Z.*
+unit names:
+  - Z.DrawEngine.Chart.*: chart engine (line, area, bar, box, candle, pie,
+    scatter, histogram, heatmap, hierarchy, ROC, error bar, composite, 3D
+    solid/depth/surface/projection, effects, dashboard scene);
+  - Z.DrawEngine.ScriptChart.*: script-driven flow diagrams and chart
+    documents (parser, layout, renderer, markdown helper);
+  - Z.DrawEngine.* and Z.DrawEngine.UI.*: 2D/3D vector render engine and the
+    UI widget system, with FMX / VCL / Lazarus LCL / OpenGL interfaces;
+  - Z.MemoryRaster.* and Z.MemoryRaster.CVTOOL.*: pure Pascal raster engine
+    (PNG/JPEG/JPEG-LS/WebP codecs, fonts, morphology, CV toolbox);
+  - Z.Agg.*: the AggPasMod port of Anti-Grain Geometry 2.4;
+  - Z.JLS.*: pascal_jls JPEG-LS units;
+  - Z.Sound.pas, Z.ZDB2.Raster.pas, ZDrawEngineLCLOpenGL.pas: optional
+    facade, ZDB2 bridge and Lazarus package registration.
+
+dep\ bundles the Z base closure required to build src\ and the demos
+(Z.Core, Z.PascalStrings, Z.UnicodeMixedLib, Z.ZDB2, Z.ZDB, Z.Json, Z.Cipher,
+Z.MD5, Z.Delphi.JsonDataObjects, Z.AES and Z.Int128 rewritten clean-room, ...)
+plus the minimal Z.MediaCenter / Z.Learn / Z.Industry units needed by
+Z.DrawEngine.Chart.Learn.pas.
+
+See THIRD_PARTY_NOTICES.md and LICENSES\ for per-component details.

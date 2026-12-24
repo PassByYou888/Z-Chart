@@ -1,5 +1,8 @@
 # Z-Chart
 
+> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capability/chart-overview.html](https://zpascal.net/capability/chart-overview.html) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/Z-Chart/issues)
+
+
 > **开发理念：以人类为中心，借助 AI 的力量。** 老张的所有项目都坚持这一原则：离开 AI 之后，人类仍然可以胜任并接手现有的开发。例如，你现在使用一个仓库的代码继续开发，可以完全脱离 AI，依靠源码、文档和常规工程流程独立完成；AI 只是加速开发的力量，不是接手项目的门槛。
 
 **纯 Pascal 的图表与脚本图表引擎**——把「图表引擎 + ScriptChart 流程图/图表文档 + 矢量渲染引擎 + 光栅引擎 + Z 基础库」整理为一个可编译、可运行、可发布的独立仓库，面向 **Delphi 37** 与 **Free Pascal 3.2.2 / Lazarus 4.8**（Windows x64），全部演示走纯软件光栅即可出图。
