@@ -131,7 +131,7 @@ Requirements: Windows x64; Delphi 37 (Studio 37.0) or Lazarus 4.8 / FPC 3.2.2; p
 
 ## License and legal risk self-assessment
 
-The repository is released under **GPL-3.0-or-later**. Author-written code (Chart, ScriptChart, DrawEngine, UI, original MemoryRaster units, independently written parts of CVTOOL, demos, docs, author-written Z closure units) is Copyright (C) 2026 老张 (PassByYou888). Third-party parts — including the 57 CVTOOL units whose headers cite OpenCV source paths and the `Z.Learn.*` numerical kernels — keep their upstream copyrights and licenses.
+The repository is released under **GPL-3.0-or-later**. Author-written code (Chart, ScriptChart, DrawEngine, UI, original MemoryRaster units, independently written parts of CVTOOL, demos, docs, author-written Z closure units) is Copyright (C) 2026 Lao Zhang (PassByYou888). Third-party parts — including the 57 CVTOOL units whose headers cite OpenCV source paths and the `Z.Learn.*` numerical kernels — keep their upstream copyrights and licenses.
 
 - **Verified compatible licenses**: AGG 2.4 / AggPasMod (AGG 2.4 Public License), pascal_jls (MIT), CharLS reference (BSD-3-Clause), IJG JPEG (IJG License), libwebp-derived code (BSD-3-Clause), JsonDataObjects (MIT), mbed TLS Blowfish port (Apache-2.0), MD5 x64 assembly (MPL-2.0 or LGPL-3.0-or-later, used here under LGPL-3.0-or-later). Texts in `LICENSES/`.
 - **OpenCV provenance (60 CVTool units)**: 57 of the 60 `Z.MemoryRaster.CVTOOL.*` units cite OpenCV `modules/...` paths or say `Ported from` in their headers; OpenCV 4.x **Apache-2.0** (earlier 3.x: BSD-3-Clause) applies, so retain OpenCV copyright, NOTICE, modification statements and the full license text (`LICENSES/Apache-2.0.txt` contains Apache-2.0). CVTOOL cannot be described wholesale as original independent work.
@@ -147,7 +147,7 @@ The repository is released under **GPL-3.0-or-later**. Author-written code (Char
 
 ## Algorithms, copyright, patents, licenses
 
-- Copyright: original source, documentation, demos and screenshots belong to 老张 (PassByYou888); third-party derivative files keep upstream notices.
+- Copyright: original source, documentation, demos and screenshots belong to Lao Zhang (PassByYou888); third-party derivative files keep upstream notices.
 - No endorsement: libwebp-derived parts must not use Google endorsement; AGG, pascal_jls, CharLS, IJG, JsonDataObjects and mbed TLS authors do not endorse Z-Chart.
 - Patents: no video/audio codec standards are included; image libraries and the chart engine are provided as general graphics/math code with no express or implied patent grant. Chart.Learn helpers come with no accuracy or fitness warranty.
 - Compatibility: MIT / BSD-3-Clause / Apache-2.0 / IJG / AGG 2.4 and LGPL-3.0-or-later components are combined into the GPL-3.0-or-later work; LGPL components ship as relinkable objects together with source. Details in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
@@ -477,4 +477,4 @@ Depth 3D gallery: Z used as a real data dimension for depth projection (LCL buil
 
 ## Author
 
-老张 (PassByYou888) — 2026. Repository: <https://github.com/PassByYou888/Z-Chart>.
+Lao Zhang (PassByYou888) — 2026. Repository: <https://github.com/PassByYou888/Z-Chart>.
